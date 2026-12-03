@@ -1,0 +1,190 @@
+\section{Paths in the repeated segments}\label{sec:paid}
+
+Put $q=d-1$ and let $H_+=A_G/\sqrt q$ be the unsigned normalized
+adjacency. We use three properties of the underlying graph. Write
+\[
+ R=\lfloor(\log_q N)/50\rfloor,\qquad
+ L=\lfloor (9/10)\log_q N\rfloor,\qquad r=\lceil L/2\rceil+1.
+\]
+Let $D_N$ be the event that every induced radius-$R$ ball has cycle
+rank at most one, every subgraph induced by the union of two radius-$r$
+balls has cycle rank at most $40$, and
+$\|H_+|_{\boldsymbol{1}^{\perp}}\|\le 2+\gamma$, where
+$\gamma=(\epsilon\log q/4)^2$ with $\epsilon=1/(200d)$ as fixed below.
+Here cycle rank is
+$|E|-|V|+$ the number of components, and the two centers may coincide.
+
+\begin{lemma}\label{paid:geometry}
+We have $\mathbb P(D_N)\to1$. On $D_N$ the number of nonbacktracking
+paths of a prescribed length $t\le L$ between any two prescribed
+vertices is at most $H_N=(C_d\log N)^{C_d}$. For $t\le R$ it is at
+most three.
+\end{lemma}
+
+\begin{proof}
+In a uniform pairing, explore the balls simultaneously from the two
+centers, inspecting the boundary stubs as well. At most $C_dq^r$ mates
+are exposed. Each has conditional probability at most $C_dq^r/N$ of
+hitting a discovered vertex. A union bound over query indices bounds
+the probability of $b$ or more collisions by $(C_dq^{2r}/N)^b$.
+Each independent cycle requires a collision. Taking $b=40$ and summing
+over the centers costs $O_d(N^{-2})$. The same calculation with one
+center and two collisions costs $O_d(q^{4R}/N)$ after summing over
+centers. The probability of simplicity is bounded below at fixed $d$
+\cite{janson}. The spectral condition holds with probability tending
+to one by Friedman's theorem \cite{friedman}, in the form of
+\cite[Theorem~1]{bordenave}: for the uniform simple $d$-regular graph
+and every fixed $\gamma'>0$, $\max(\mu_2,|\mu_N|)\le2\sqrt q+\gamma'$ with
+probability tending to one. Take $\gamma'=\gamma\sqrt q$.
+
+A path of length $t\le R$ stays in the ball about its starting point.
+In a tree there is at most one possible path. In a unicyclic graph a
+reduced path can reach the cycle, go round it in either direction and
+then leave. For prescribed endpoints, direction and total length the
+cycle portion and the two tree portions are determined. This gives the
+stated bound, including the possible direct tree path.
+
+Every path from $u$ to $v$ of length $t\le L$ lies in the union of the
+two radius-$r$ balls. In the component containing the endpoints,
+delete all leaves other than $u,v$ successively, and suppress the
+unmarked vertices of degree two. These operations preserve the paths
+being counted, with the suppressed edges retaining their lengths.
+There are at most two remaining leaves. The degree sum identity and
+the bound on cycle rank give $O(1)$ vertices of degree at least three
+and $O(1)$ segments. A marked vertex can serve as the end of a
+segment in a cycle. For a path starting in the subdivided graph there
+are $O(R+1)$ possible endpoints after any prescribed $a\le R$ steps:
+an endpoint which is reached after crossing a segment end is within
+$a$ of such an end, and a path remaining in its starting segment has
+at most two possible endpoints. For each endpoint the preceding
+radius-$R$ bound applies. Divide a path of length $t$ into
+$\lceil t/R\rceil=O(1)$ such pieces and sum over their endpoints.
+\end{proof}
+
+Consider a connected union of cyclically nonbacktracking words with
+$e$ distinct edges and positive excess $g=|E|-|V|$. Suppressing
+degree-two vertices gives a kernel with $m\le3g$ segments and at most
+$2g$ branch vertices. The two ends of a loop are distinct flags.
+Suppose every segment is traversed an even number of times in total.
+Let $P$ consist of the $p$ segments traversed at least four times,
+and let $F$ be their union in the subdivided graph. Write $J$ for the
+set of their kernel endpoints and $V$ for their expanded vertex set.
+For $S\subset V$ let $M_t[S]$ count length-$t$ nonbacktracking paths in
+$F$ whose two endpoints are in $S$. Its indices are vertices, and
+$M_0[S]=I$. Fix
+\[
+ \theta=\frac1{100(4d+2)},\qquad \epsilon=\frac1{200d}.
+\]
+
+\begin{lemma}\label{paid:matrix}
+Suppose that the subdivided graph embeds in a graph in $D_N$ and that
+$e\le C N^{1/3}$. If $1\le p\le N^\theta$, the sum of the weights
+$q^{-t/4}$ of nonbacktracking paths in $F$ from a fixed vertex, over
+all lengths $t\ge0$ and all endpoints, is at most $C_d(p+1)$.
+For $p>N^\theta$, setting $z=q^{-1/2+\epsilon}$ gives
+\[
+ \left\|\sum_{t\ge1} z^t M_t[J]\right\|\le C_{d,C}(p+1)^{3\epsilon}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $a\le R$, at most $C(p+1)(a+1)$ endpoints in $F$ are reachable
+from a given vertex in $a$ steps, by the segment argument in
+Lemma~\ref{paid:geometry}. The number of paths to each is at most
+three. The sum of weights for one full block of $R$ steps is at most
+$C(p+1)(R+1)q^{-R/4}\le1/2$ for large $N$ if $p\le N^\theta$.
+The sum over a final block of length $a<R$ is at most $C_d(p+1)$.
+Multiplication of the block bounds and a geometric sum prove the
+first assertion.
+
+For $t\le L$ and $S=J$ or $V$ we have
+\begin{equation}\label{paid:compression}
+ \|M_t[S]\|\le \min\bigl\{H_N |S|,\,
+ C_d(t+1)q^{t/2}e^{t\sqrt\gamma}+C_d |S|q^t/N\bigr\}.
+\end{equation}
+The entry bound gives the first term. For the second, the ambient
+unsigned path matrix at $t\ge2$ equals
+\[
+ q^{t/2}\bigl(U_t(H_+/2)-q^{-1}U_{t-2}(H_+/2)\bigr),
+\]
+by the regular-graph recurrence. On the constant vector it has
+eigenvalue $dq^{t-1}$. On the orthogonal complement its norm is
+at most $2(t+1)q^{t/2}e^{t\sqrt\gamma}$, since
+$|U_t(x)|\le (t+1)e^{t\sqrt\gamma}$ when $|x|\le1+\gamma/2$. Indeed
+$|U_t|\le t+1$ on $[-1,1]$; if $1+\gamma/2=\cosh\phi$ then
+$\phi\le\sqrt\gamma$, and for $x=\pm\cosh\phi'$ with $0<\phi'\le\phi$,
+$|U_t(x)|=\sum_{k=0}^t e^{(t-2k)\phi'}\le(t+1)e^{t\phi'}$. Compression to $S$ gives the factor $|S|/N$
+for the constant projection. Entrywise domination by a nonnegative
+matrix implies domination of the Euclidean operator norm, as follows
+by taking absolute values of two test vectors. This proves
+\eqref{paid:compression}; the cases $t=0,1$ follow directly.
+Here $|S|\le 2e$ and $q^{t/2}\le N^{0.45}$, so the constant-mode
+term is $O_{d,C}(q^{t/2})$.
+
+Split the sum at $t_0=\lceil2\log_q(|S|+1)\rceil$, which is less
+than $L$ since $|S|\le CN^{1/3}$. Below the split use the spectral
+bound: $z^t(t+1)q^{t/2}e^{t\sqrt\gamma}=(t+1)e^{t(\epsilon\log q+\sqrt\gamma)}$
+and $\sqrt\gamma=\epsilon\log q/4$, so these terms sum to at most
+$Ct_0^2(|S|+1)^{5\epsilon/2}$, and the constant-mode terms to
+$O(t_0|S|(|S|+1)^{1+2\epsilon}/N)=o(1)$. Above the split use the entry
+bound, which sums to at most $CH_N(|S|+1)^{2\epsilon}$. This gives
+\[
+ \sum_{0\le t<L}z^t\|M_t[S]\|
+ \le (C_{d,C}\log N)^{C_d}(|S|+1)^{5\epsilon/2}.
+\]
+At $t=L$ the entry bound gives
+$z^L\|M_L[V]\|\le N^{-7/60+0.9\epsilon+o(1)}\le N^{-1/10}$.
+For $a\ge1$ and $0\le b<L$ the entrywise inequality
+\[
+ M_{aL+b}[J]\le \big(M_L[V]^aM_b[V]\big)[J]
+\]
+allows backtracking at block joins on the right. Consequently the
+weighted sum of the norms for $t\ge L$ is
+$O(N^{-1/10}(C_{d,C}\log N)^{C_d}N^{5\epsilon/6})=o(1)$, since
+$\epsilon\le1/600$.
+For $S=J$ in the short sum use $|J|\le2p$ and
+$(C_{d,C}\log N)^{C_d}\le(p+1)^{\epsilon/2}$ for $p>N^\theta$ and
+$N$ large.
+\end{proof}
+
+\begin{lemma}\label{paid:bound}
+Fix the kernel, all segment lengths, the set $P$ and an order of
+$j\le h$ branch-rooted words, where $h$ is fixed and the subdivided
+support embeds on $D_N$ with $e\le C N^{1/3}$. In chronological order
+across the words, call the first two traversals of each segment free
+and count each subsequent traversal with weight $z$ per physical
+edge step. If $p\ge1$, the total weight of all admissible choices of
+the words is at most
+\[
+ C_{d,h,C}^{\,g}
+ \begin{cases}
+ (p+1)^{4dp+j},&p\le N^\theta,\quad z=q^{-1/4},\\
+ (p+1)^{3\epsilon(4dp+j)},&p>N^\theta,\quad z=q^{-1/2+\epsilon}.
+ \end{cases}
+\]
+If $p=0$, the number of choices is at most $C_{d,h}^{\,g}$.
+\end{lemma}
+
+\begin{proof}
+There are $2m$ free darts. A nonempty run of weighted darts either
+starts a word or follows a free dart arriving at $J$. There are at
+most $2dp$ incident flags at $J$, and each flag terminates at most
+two free traversals. There are therefore at most $4dp+j$ such runs.
+Choose the numbers of free darts in the words and their nonempty gap
+positions, including an initial position for each word. This includes
+a word consisting entirely of weighted darts. The number of choices
+is at most $(2m+1)^h2^{2m+h}\le C_h^g$.
+
+For a fixed pattern each free dart is counted by the adjacency matrix
+of the kernel, with loops counted twice. This matrix has norm at most
+$d$. A nonempty gap is counted by $\sum_{t\ge1}z^tM_t[J]$, padded by
+zeros at branch vertices outside $J$. Its norm is bounded as in
+Lemma~\ref{paid:matrix}; for small $p$ use symmetry and the row-sum
+bound. Empty gaps give the identity. Taking the trace of the product
+for each word counts closed choices after dropping the compatibility
+requirements at joins. The absolute trace is bounded by $2g$ times
+the product of the norms. Over all words, $(2g)^h d^{2m}$ and
+constants raised to the number of occupied gaps are absorbed into
+$C_{d,h,C}^g$, since $p\le m\le3g$. If $p=0$, the same argument uses
+only the free matrix and identities.
+\end{proof}

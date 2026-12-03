@@ -1,0 +1,147 @@
+\section{Long subdivisions in a regular graph}\label{sec:embedding}
+
+Write $(a)_j=a(a-1)\cdots(a-j+1)$. An embedding of a finite
+simple graph $F$ means an injective map of its vertices which preserves
+edges. Extra edges between image vertices are allowed. Write $I_F$ for
+the number of embeddings into the unsigned simple regular graph.
+
+In a uniform pairing of $Nd$ stubs, count an embedding together with the
+stub pair realizing each edge. If $v=|V(F)|$ and $e=|E(F)|$, its mean is
+\begin{equation}\label{emb:pairing}
+ P_F=\frac{(N)_v\prod_{x\in V(F)}(d)_{\deg_F(x)}}
+ {(Nd-1)(Nd-3)\cdots(Nd-2e+1)} .
+\end{equation}
+Indeed, choose distinct vertex images and distinct stubs for their incident
+edges. The denominator is the reciprocal probability of all the prescribed
+stub pairs. On a simple pairing each vertex embedding has exactly one such
+realization. Consequently $\mathbb E I_F\le C_dP_F$ for every $F$, since
+simplicity has probability tending to $\exp(-(d^2-1)/4)>0$.
+
+If $e\le s_N=o(\sqrt N)$ and $F$ has no isolated vertices, in fact
+$\mathbb E I_F=(1+o(1))P_F$, uniformly. Conditional on the prescribed
+pairs, the residual degrees differ from $d$ at at most $2s_N$ vertices
+and are all bounded by $d$. The simplicity formula for bounded degrees
+\cite{janson} gives the same limiting simplicity probability as before:
+for residual degrees $r_i$, the formula is
+$\exp(-\nu/2-\nu^2/4)+o(1)$, where
+$\nu=\sum_i r_i(r_i-1)/\sum_i r_i=d-1+o(1)$.
+The probability that the residual pairing duplicates a prescribed edge is
+$O_d(e/N)$ by a union bound. This argument applies to every sequence of
+permitted $F$ and hence proves uniformity.
+
+A kernel $Q$ is a fixed multigraph with distinguishable ends on each
+edge, called flags. It may be disconnected. Its edges, called segments,
+are given arbitrary orientations and lengths $\ell_j$. Subdividing
+segment $j$ into $\ell_j$ edges gives $F$. A cyclic component can be
+represented as one marked vertex with one loop.
+
+\begin{lemma}\label{emb:typical}
+Let $Q$ have $n$ vertices, $m$ segments and all degrees between two and
+$d$. Fix $s_N=o(\sqrt N)$. Uniformly for
+$\ell_j\ge C_d\log N$ and $e=\sum_j\ell_j\le s_N$, one has
+\[
+ \mathbb E\left|\frac{I_F}{b_F}-1\right|=o(1),\qquad
+ b_F=(N)_n\prod_{x\in V(Q)}(d)_{\deg_Q(x)}
+                  \frac{q^{e-m}}{(Nd)^m}.
+\]
+In particular, the same relative mean estimate holds conditional on
+any sequence of unsigned events whose probabilities are bounded below.
+\end{lemma}
+
+\begin{proof}
+Formula \eqref{emb:pairing} and the simplicity calculation give
+$\mathbb E I_F/b_F=1+o(1)$: there are $e-m$ subdivision vertices of
+degree two, and the errors from all falling factorials are
+$O_d((s_N+n)^2/N)$.
+
+Since $d-2\sqrt q=(\sqrt q-1)^2$, Friedman's theorem
+\cite{friedman,bordenave} shows that with probability tending to one
+the unsigned adjacency eigenvalues other than its constant mode lie in
+$[-d+\delta_d,d-\delta_d]$, where $\delta_d=(\sqrt q-1)^2/2>0$. On this event the nonbacktracking
+transition matrix $P$ on the $Nd$ oriented edges satisfies
+\begin{equation}\label{emb:mix}
+ \max_{a,b}|P^t(a,b)-(Nd)^{-1}|\le C_d(t+1)\theta_d^t,
+ \qquad 0<\theta_d<1 .
+\end{equation}
+To see this, lift an unsigned adjacency eigenfunction $f$ of eigenvalue
+$\lambda$ to functions $Of,Hf$ on oriented edges by evaluation at
+the tail and head. Then $qP(Of)=qHf$ and $qP(Hf)=\lambda Hf-Of$.
+For a unit $f$ their Gram matrix has diagonal $d$ and off-diagonal
+$\lambda$, so its condition number is bounded on the nonconstant
+modes. The block eigenvalues are the roots of $z^2-\lambda z+q=0$
+divided by $q$. Their moduli are uniformly bounded by some
+$\theta_d<1$. Cayley--Hamilton and the divided difference of $z^t$
+bound the block powers by $C_d(t+1)\theta_d^t$, including repeated roots.
+The blocks of different modes are orthogonal. Off all these blocks
+and the constants both vertex sums vanish and $qP$ acts as minus
+edge reversal. The constant block gives the uniform projection, proving
+\eqref{emb:mix}.
+
+Choose all $n$ branch images uniformly without replacement. At each
+branch assign distinct uniform outgoing edges to its flags. For each
+segment choose an independent uniform nonbacktracking bridge with these
+prescribed first and last oriented edges $a,b$; the last edge points
+into its terminal branch. There are $q^{\ell_j-1}P^{\ell_j-1}(a,b)$
+choices. Choose $C_d$ such that the right side of \eqref{emb:mix}
+is $o(N^{-1})$ whenever $t\ge C_d\log N/8-2$. Multiplying over the fixed
+$m$ segments shows that $I_F/b_F$ on each good graph is the probability
+of injectivity in this experiment times $1+o(1)$, uniformly in the
+graph and lengths.
+
+Mark three disjoint intervals of transitions in the interior of every
+segment, each of length at least $\ell_j/8-2$, leaving a dart on both
+sides. For $i=1,2,3$ cut interval $i$ on every segment, retaining the two
+end portions. A collision between two distinct abstract vertices is visible
+for at least one choice of $i$, since each vertex belongs to the deleted
+interior in at most one choice. What remains is a forest, each component
+consisting of the arms attached to one original branch, also when the
+kernel has loops.
+
+Given the flags, the retained portions of one bridge have density
+\[
+ \frac{P^{b'-a'}(e_{a'},e_{b'})}
+      {P^{\ell_j-1}(e_1,e_{\ell_j})}
+\]
+relative to two independent nonbacktracking walks started along the
+prescribed end flags. Here $e_{a'},e_{b'}$ are the extreme retained darts
+across the interval in the forward orientation. Indeed the middle section
+of a Markov bridge has been summed out, and reversing a path of ordinary
+nonbacktracking transitions preserves its probability. This ratio is
+$1+o(1)$ uniformly by \eqref{emb:mix}, including after multiplication
+over the segments.
+
+The collision probability for the ordinary forest, averaged over the
+uniform pairing, is $O_{d,Q}((s_N+n)^2/N)$. Mark all branch roots as
+discovered at the start and assign distinct stubs to their flags. Until
+the first collision, an arm leaves its root by its assigned stub, and
+at any subsequently reached vertex only the incoming stub has been
+paired. The nonbacktracking rule chooses a fresh stub. Its mate has
+conditional probability $O_d((s_N+n)/N)$ of lying at a discovered vertex.
+There are at most $s_N$ queries. Conditioning on simplicity increases
+this probability bound by at most a constant. Thus on averaging over
+good simple graphs the probability of a collision for the bridges is
+$o(1)$, by the three cuts. This proves
+$\mathbb E(1-I_F/b_F)_+=o(1)$, the exceptional graphs contributing at
+most their probability. The mean estimate at the start and
+$|y-1|=y-1+2(1-y)_+$ prove the lemma.
+\end{proof}
+
+For later use put $g=e-v$ for a support of minimum degree two. Expanding
+\eqref{emb:pairing} gives, uniformly for $e\le s_N$,
+\begin{equation}\label{emb:branch}
+ q^{-e}P_F
+ =\bigl(1+O_d(s_N^2/N)\bigr)(Ndq)^{-g}
+             \prod_{x:\deg_F(x)>2}(d-2)_{\deg_F(x)-2}.
+\end{equation}
+There are at most $2g$ factors. Thus the normalized embedding weight is
+bounded by $C_d^{g+1}N^{-g}$. If all branches have degree three, their
+number is $2g$ and the main factor is exactly $(AN)^{-g}$, including
+unions with cycles. Ordered trace labels distinguish the support components
+by their least label. Within a component with a branch, lengths can be
+summed over labeled segments and the result divided by the order of the
+flag automorphism group of the kernel. Indeed the stabilizer of a
+length vector is the automorphism group of its expanded support: the
+branches are intrinsic, and the images of the two flags determine the
+map along a segment. This includes reversal of a loop. For a cyclic
+component of length $l$, forget the marked root and orientation by
+dividing its embedding count by $2l$.

@@ -1,0 +1,224 @@
+\section{Products of cyclic traces on the regular graph}
+\label{sec:sparse}
+
+Put $q=d-1$, $A=dq/(d-2)^2$, take $M$ to be an odd integer nearest to
+$AN$, and set $K=M^{1/3}$. For the signed nonbacktracking matrix write
+\[
+ X_k=q^{-k/2}\operatorname{Tr} B_\sigma^k,
+ \qquad C_n=\sum_{\substack{1\le k\le n\\ k\equiv n\ (2)}}X_k .
+\]
+A term in a product of $h$ such sums specifies $h$ oriented, rooted,
+cyclically nonbacktracking walks. The signs are independent given the graph.
+Their product has mean one if each undirected edge occurs an even number of
+times in total, and zero otherwise. We call a surviving tuple \emph{paired}
+if its total multiplicity on each used edge is two.
+
+\begin{proposition}\label{sparse:comparisonbasis}
+Fix $h\ge1$ and $B>0$. For $1\le n_i\le BK$ the conditional expectation
+$K^{-h}\mathbb E[\prod_{i=1}^h C_{n_i}\mid D_N]$ is nonnegative and at most
+\begin{equation}\label{sparse:smallindices}
+ C_{h,B,d}\prod_{i=1}^h\frac{n_i+2}{K}.
+\end{equation}
+This bound also holds if one or more factors are replaced by $X_{n_i}$ or
+$X_{n_i+2}$. With any such replacements the expectation is $o(1)$ uniformly.
+
+Without replacements, all but $o(1)$ of the normalized mass comes from
+paired tuples whose support components are cycles or subdivisions of
+trivalent multigraphs. One may further restrict their excesses to $g\le G$,
+at a cost tending uniformly to zero as $G\to\infty$, and then require that
+each segment and each cycle have length at least $c_d\log N$ at cost $o(1)$.
+For these restricted tuples the normalized embedding factor for a labeled
+support of total excess $g$ is $(AN)^{-g}(1+o(1))$, uniformly at fixed $G$.
+All assertions hold on conditioning additionally on any unsigned event of
+probability bounded below.
+\end{proposition}
+
+\begin{proof}
+Write $T=\lceil h(B+2)K\rceil$. All supports in the expansion have at most
+$T$ edges. Partition the trace indices by the connected components of the
+union of their supporting vertices and edges. In a component which is not a
+cycle, suppress every degree-two vertex, leaving a multigraph $H$ with
+$n$ branch vertices and $m$ segments. Loops have two distinct flags. If
+$g=|E|-|V|=m-n$, then
+\[
+  g\ge1,\qquad 2g/(d-2)\le n\le 2g,\qquad m\le3g .
+\]
+Indeed the original support has minimum degree two, and
+$\sum_v(\deg_H(v)-2)=2g$. Every constituent walk visits a branch vertex.
+Otherwise it would be confined to a degree-two cycle with no connection
+to the rest of the component.
+
+\smallskip
+\noindent\emph{Embeddings and root positions.}
+For a labeled simple support $F$ of $e$ edges and $e-g$ vertices the expected
+number of injective embeddings in the configuration model, with the used
+half-edges specified as part of the embedding, is
+\[
+ \frac{(N)_{e-g}\prod_{v\in F}(d)_{\deg_F(v)}}
+ {(Nd-1)(Nd-3)\cdots(Nd-2e+1)}.
+\]
+Here $(a)_b=a(a-1)\cdots(a-b+1)$. In a simple graph the specifications of
+the used half-edges are unique for an embedding. Conditioning on simplicity
+and on $D_N$ increases the upper bound by at most a fixed factor. Since
+$e\le T$ and at most $2g$ vertices have degree greater than two, the result
+is at most
+\begin{equation}\label{sparse:embup}
+ C_d\exp(C_dT^2/N)\,C_d^g N^{-g}q^e.
+\end{equation}
+The same formula applies to a union of components by taking their total
+numbers of edges and vertices. In particular, bounding the contributions by
+products of component bounds below uses this one joint embedding estimate.
+
+At fixed $m,n$ the sum of $1/|\operatorname{Aut}H|$ over the possible
+kernels is at most $C_d^g g^g$. To see this, count pairings of labeled flags
+at labeled vertices and divide by the vertex and local flag permutation
+groups. The resulting sum, even allowing disconnected kernels, is
+\[
+ \frac{1}{n!}
+ \sum_{\substack{3\le a_v\le d\\\sum a_v=2m}}
+ \frac{(2m-1)!!}{\prod_v a_v!}.
+\]
+The claimed bound follows from $n\asymp_d g$, $m=n+g$, and the factorial
+bounds. We sum over labeled segment lengths $L_1,\ldots,L_m\ge1$ and
+dart words with the divisor $|\operatorname{Aut}H|$. This prescription is
+orbit--stabilizer applied to the kernel with its lengths. Reversing a loop
+is allowed; fixing both flags of a segment fixes its entire subdivided path.
+A cycle of length $\ell$ will instead have divisor $2\ell$. The components
+are ordered by their smallest trace index, so that no interchange of
+components is divided out.
+
+For a constituent trace let $k_i$ be its number of physical steps and $r_i$
+its number of kernel darts. When counting branch-rooted kernel words its
+contribution to the count with arbitrary physical root is $k_i/r_i$.
+Indeed the fraction of roots along a cyclic word that are branch roots is
+$r_i/k_i$, also for a word with a smaller period. Apply this rotation to
+each trace separately. After division by $K$ the root costs at most
+$(n_i+2)/K$.
+
+\smallskip
+\noindent\emph{Repeated traversals.}
+Give the segments used more than twice the index set $P$, with $p=|P|$.
+If segment $a$ has combined multiplicity $2b_a$ across the component,
+let $X=\sum_a(b_a-1)L_a$. The weight from the traces, together with the
+factor $q^e$ in \eqref{sparse:embup}, is $q^{-X}$. Mark the first two
+traversals of each segment free in chronological order, using increasing
+trace index and the chosen branch roots. All subsequent traversals are
+paid, and their total physical length is $2X$.
+
+Suppose the component carries $j$ traces. There are $2m$ free darts.
+Each noninitial nonempty paid interval follows a free arrival at a branch
+vertex incident to $P$. There are at most $2p$ such vertices, each
+with at most $d$ incident flags and at most two free arrivals per flag.
+Thus the number of paid intervals is at most $4dp+j$, including initial
+intervals and words consisting entirely of paid traversals. The choices
+of the number of free darts per trace, their interval masks, and $j$
+starting branches together cost at most $C_{h,d}^g$.
+
+Use Lemmas~\ref{paid:matrix} and~\ref{paid:bound}. For small $p$ its
+weighted path sum from one specified vertex is at most $C_d(p+1)$.
+At a free step there are at most $d$ choices. Each paid step takes
+weight $q^{-1/4}$, leaving $q^{-X/2}$ for the length sum. For large
+$p$ its paid-path matrix between the endpoints of $P$ has norm at most
+$C_{d,\varepsilon}(p+1)^{3\varepsilon}$ with step weight
+$q^{-1/2+\varepsilon}$, leaving $q^{-2\varepsilon X}$.
+For each trace with a fixed mask, multiply the free-step kernel adjacency
+matrix, with loops counted twice, and the paid-path matrices in order.
+The trace of their product bounds the weighted word sum after dropping
+transition restrictions at interval ends. The free matrix has norm at
+most $d$ and the trace costs at most $2g$ times the product of the
+norms. Take the product for the $j$ traces. This argument is applied
+only to length vectors whose support admits an embedding on $D_N$.
+
+For fixed $X$, the sum of the $p$ lengths on $P$ is at most $X$.
+They admit at most $\binom Xp$ choices. The other $m-p$ lengths are
+positive with sum at most $T$, giving at most $T^{m-p}/(m-p)!$ choices.
+No further sum over trace lengths is needed: the lengths and the kernel
+words already determine all $k_i$. Summing the remaining factor
+$\binom Xp q^{-cX}$ costs at most $C_{c,d}^{p+1}$ for either choice
+of $c>0$. Selecting $P$ costs at most $2^m$. At $p=0$ the same bound
+uses $X=0$ and only free darts.
+
+Combining these estimates with \eqref{sparse:embup}, the contribution
+at $g,p$, after taking out the root factors, is at most
+\begin{equation}\label{sparse:genusbound}
+ C_{h,B,d}^{g}g^{-2g}(g/T)^p
+ \begin{cases}
+ (p+1)^{4dp+j},&p\le N^{\theta},\\
+ (p+1)^{3\varepsilon(4dp+j)},&p>N^{\theta}.
+ \end{cases}
+\end{equation}
+The constants may depend on the fixed $\varepsilon$. For the factorial in
+this estimate use
+\[
+ \frac{T^{m-p}}{(m-p)!}
+ \le 3^{3g}\frac{T^{3g-p}(3g)^p}{(3g)!}.
+\]
+Each missing factor in extending $m-p$ to $3g-p$ is at most $3g\le3T$.
+Now $T^3/N$ is bounded and $g^g/(3g)!\le C^g g^{-2g}$.
+The estimate includes $p=m$, with $0!=1$.
+
+Take $\theta>0$ sufficiently small that $(4d+2)\theta<1/4$ and
+Lemma~\ref{paid:bound} applies. In the range $1\le p\le N^\theta$,
+$g\le N^{2\theta}$, the factor following $g^{-2g}$, apart from an
+exponential constant in $g$, is at most $N^{-p/12}$; the factor $(p+1)^j$
+is absorbed since $p\le3g$. For $g>N^{2\theta}$ and $p\le N^\theta$
+the possible loss is $\exp(O_{h,d}(N^\theta\log N))$, absorbed by
+$g^{-2g}$. For $p>N^\theta$ take $\varepsilon$ sufficiently small in
+terms of $d$. Then
+$(p+1)^{3\varepsilon(4dp+j)}\le C_{h,d}^g g^{g/2}$, since $p\le3g$.
+Only $g>N^\theta/3$ occur in this last range. Summation of
+\eqref{sparse:genusbound} over $g$ and $p\le3g$ now gives $o(1)$
+from $p\ge1$, and a summable excess bound when $p=0$.
+At fixed $g$ and $p=0$ the bound before extending the factorial is
+$O_{h,B,d,g}(T^m/N^g)$. It tends to zero unless $m=3g$, when every
+branch is trivalent.
+
+If a trace length is prescribed, its dart word gives a nonzero linear
+constraint on the positive lengths. At fixed kernel and word one can
+solve for one traversed length after choosing the others, reducing
+$O(T^m)$ to $O(T^{m-1})$. Together with the uniform excess tail this
+proves the boundary assertion for a component with positive excess.
+
+\smallskip
+\noindent\emph{Cycle components and the surviving embeddings.}
+On a pure cycle of length $\ell\ge3$ let $a_i\ge1$ be the number of
+turns of the $i$th constituent. Sign averaging requires $\sum a_i=2r$.
+For a prescribed repetition list on that component the contribution before
+division by $K^j$ is at most
+\[
+ C_{h,d}(2\ell)^{j-1}q^{-(r-1)\ell}.
+\]
+Indeed there are $2\ell$ rooted orientations per trace and the cycle has
+symmetry divisor $2\ell$. When $r=1$ there is either one double turn or
+two single turns. The normalized sums are bounded respectively by
+$C(n_1+2)/K$ and $C\min_i(n_i+2)^2/K^2$. A boundary factor fixes
+$\ell$, giving $O_{h,B}(K^{-1})$. For $r\ge2$ the unnormalized sum is
+bounded, since
+\[
+ \sum_{r\ge2}\sum_{\ell\ge3}
+ (2r)^h(2\ell)^{h-1}q^{-(r-1)\ell}<\infty .
+\]
+This part vanishes after normalization and satisfies
+\eqref{sparse:smallindices}. Multiplying the upper bounds for the
+components and summing over the finitely many partitions proves the
+bound and the assertion about boundary factors.
+
+At fixed excess in a trivalent component, requiring one segment length
+to be below $c_d\log N$ costs $O_{h,B,d,g}((\log N)T^{m-1}/N^g)$
+after normalization. Short pure cycles contribute
+$O_{h,B,d}((\log N/K)^j)$ in the two surviving cases. The remaining
+long subdivisions have joint relative embedding error $o(1)$ by
+Lemma~\ref{emb:typical}, applied to their disjoint union with a mark
+and orientation on each cycle. At fixed excess, if there are $t$
+degree-two vertices and $2g$ trivalent vertices in the union, then
+$e=t+3g$. After multiplying by $q^{-e}$, the leading embedding factor is
+\[
+ N^{-g}\frac{(dq)^t[dq(d-2)]^{2g}}{(dq)^{t+3g}}=(AN)^{-g}.
+\]
+All physical root factors, flag symmetries and length restrictions are
+retained in this calculation. Finally, further conditioning on any
+unsigned event of probability at least $c>0$ costs at most $O(1/c)$
+in the preceding upper bounds. The uniform relative $L^1$ estimate in
+Lemma~\ref{emb:typical} gives the same main term there. This proves the
+last assertion as well.
+\end{proof}

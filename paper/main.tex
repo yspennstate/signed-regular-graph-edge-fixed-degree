@@ -1,0 +1,272 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The spectral edge of signed random regular graphs of fixed degree},pdfauthor={Yitzchak Shmalo}}
+\usepackage[margin=1.05in]{geometry}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\title[The spectral edge of signed regular graphs]{The spectral edge of signed random regular graphs of fixed degree}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{Primary 60B20; Secondary 05C80, 15B52}
+\keywords{random regular graph, random signing, spectral edge, Tracy--Widom law}
+\begin{document}
+\begin{abstract}
+Let $G$ be a uniform simple $d$-regular graph on $N$ vertices and give its edges independent fair signs. For every fixed $d\ge3$ we prove that the largest eigenvalue of the signed adjacency matrix, divided by $\sqrt{d-1}$, has GOE Tracy--Widom fluctuations at $2$ on the scale $(AN)^{-2/3}$, where $A=d(d-1)/(d-2)^2$. The conditional distribution given $G$ converges in probability. We compare nonbacktracking walks of length of order $N^{1/3}$ with walks on the complete graph on $AN+O(1)$ vertices. To control repeated traversals we restrict the underlying graph by the cycle ranks of unions of two balls and by its unsigned spectrum.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Fix an integer $d\ge3$. For $Nd$ even let $G$ be uniform on simple $d$-regular graphs on $[N]$. Given $G$, let $(\sigma_e)_{e\in E(G)}$ be independent and uniform on $\{-1,1\}$. Set
+\[
+ q=d-1,\qquad A=\frac{d(d-1)}{(d-2)^2},\qquad
+ H_{uv}=\frac{\sigma_{uv}}{\sqrt q}\,\mathbf 1_{\{u,v\}\in E(G)} .
+\]
+Write $\lambda_1\ge\cdots\ge\lambda_N$ for the eigenvalues of $H$. Let $F_1$ denote the distribution function of the uppermost GOE soft-edge particle in the convention $N^{2/3}(\lambda_1-2)$ for a real Wigner matrix of off-diagonal variance $1/N$; this is the distribution of Tracy and Widom \cite{tw}.
+\begin{theorem}\label{main:theorem}
+For each fixed $d\ge3$,
+\[
+ \sup_{x\in\mathbb R}\left|
+ \mathbb P_\sigma\!\left((AN)^{2/3}(\lambda_1-2)\le x\mid G\right)-F_1(x)
+ \right|\ \xrightarrow{\mathbb P_G}\ 0 .
+\]
+The same conclusion holds for $-\lambda_N$. The upper-edge counts above any fixed finite list of scaled thresholds converge jointly to the corresponding GOE counts, also conditionally in probability.
+\end{theorem}
+
+For fixed $d$ the empirical eigenvalue distribution of the adjacency matrix of $G$, divided by $\sqrt{d-1}$, converges to the Kesten--McKay law \cite{kesten,mckay}. Friedman's theorem \cite{friedman,bordenave} places every nontrivial eigenvalue in $[-2-o(1),2+o(1)]$ after this normalization, with probability tending to one. Finer results on the unsigned matrix were first obtained for growing degree. Local laws are proved in \cite{bky,bhy}. Tracy--Widom fluctuations of the extreme nontrivial eigenvalues are proved by Bauerschmidt, Huang, Knowles and Yau for $N^{2/9}\ll d\ll N^{1/3}$ \cite{bhky}, by Huang and Yau for $N^{c}\le d\le N^{1/3-c}$ \cite{hyGrowing}, and by He for $N^{2/3}\ll d\le N/2$ \cite{he}. For every fixed $d\ge3$, Huang and Yau \cite{hyEdge} prove that the eigenvalues are close to their Kesten--McKay locations up to the spectral edge, Huang, McKenzie and Yau prove optimal rigidity up to a factor $N^{o(1)}$ \cite{hmyRig,hmy} and GOE Tracy--Widom fluctuations of the second largest and the smallest eigenvalue of the unsigned matrix. Their scaling constant is the constant $A$ above. Their method rests on self-consistent equations and loop equations for random regular graphs; it is explained in the lecture notes \cite{hyNotes}, and the corresponding edge eigenvectors are studied in \cite{hhy}. Bulk universality for fixed $d$ is proved in \cite{hhw}. For sparse Erd\H{o}s--R\'enyi graphs the edge is treated in \cite{ekyy,ls,hly}.
+
+The matrix $\sqrt q\,H$ is the signed adjacency matrix of $G$. Its spectrum is the new spectrum of the $2$-lift of $G$ determined by $\sigma$: the adjacency spectrum of that lift is the union of the spectra of the adjacency matrix of $G$ and of $\sqrt q\,H$ \cite{bilu}. Bilu and Linial \cite{bilu} introduced signings in this form, and Marcus, Spielman and Srivastava \cite{mss} prove that every $d$-regular graph has a signing whose largest eigenvalue is at most $2\sqrt{d-1}$. Friedman and Kohler \cite{fk} and Puder \cite{puder} bound the new eigenvalues of random lifts of a fixed base graph. Bordenave \cite{bordenave} and Bordenave and Collins \cite{bc} prove that the new eigenvalues of random lifts approach the spectrum of the universal cover, and Huang and Xu \cite{hx} prove a local law for random lifts of a fixed base graph. Mohanty, O'Donnell and Paredes \cite{mop} bound the spectral radius of random signings of graphs that are locally tree-like. Liu and Zou \cite{lz} prove edge universality for a class of inhomogeneous random matrices that contains random $2$-lifts of random $d$-regular graphs with $d\ge N^{2/3+\varepsilon}$. Huang, McKenzie and Yau mention the extreme eigenvalues of random lifts as a further question for their approach \cite{hmy}. These results do not cover the signed matrix $H$ at fixed degree, which is the subject of Theorem~\ref{main:theorem}.
+
+Sodin stated the Tracy--Widom limit for the signed model in \cite{sodinSparse}; the paper was later withdrawn, and the erratum \cite{sodinErr} records that its graph probability estimate (Lemma~5 there) cannot hold as stated. The moment method used there, and here, goes back to Soshnikov's proof of edge universality for Wigner matrices \cite{soshn}; Sodin developed it for band matrices \cite{sodinBand}. An event of small probability can matter for expected polynomials of degree of order $N^{1/3}$. In the present proof we condition on an event involving only the underlying unsigned graph. Its probability tends to one. All edge signs are independent under this conditioning.
+
+The only spectral input about the unsigned graph is Friedman's second eigenvalue theorem \cite{friedman}, in the form proved by Bordenave \cite{bordenave}: with probability tending to one every nonconstant adjacency eigenvalue has absolute value at most $2\sqrt{d-1}+o(1)$. We use it to count nonbacktracking paths between prescribed vertices. The norm of the signed matrix itself is controlled by the trace bound of Section~\ref{sec:sparse}, so no separate norm estimate for random signings is needed. Our reference ensemble is the real Wigner matrix with symmetric Bernoulli off-diagonal entries and zero diagonal, to which Soshnikov's edge theorem applies \cite{soshn}.
+
+Two features of fixed degree enter the comparison. If a walk uses some edge four or more times, its extra traversals lie in the repeated segments and start and end at branch vertices of the full support. Short paths in this subgraph have few choices with both endpoints prescribed. For longer paths the norm of the matrix of weighted paths contracts on blocks of order $\log N$. If each edge is used exactly twice, the leading supports are cycles and subdivisions of trivalent graphs. A support with $e$ edges and $e-g$ vertices has normalized embedding weight $(AN)^{-g}(1+o(1))$ in the trivalent case. This gives the effective size in Theorem~\ref{main:theorem}.
+\section{Nonbacktracking traces and the spectral weight}
+Write $\vec E$ for the oriented edges, $\bar e$ for reversal, and $o(e),t(e)$ for the two endpoints. On $\vec E$ set
+\[
+ B_{ef}=\mathbf 1_{t(e)=o(f),\ f\ne\bar e}\,\sigma_f,\quad
+ X_k=q^{-k/2}\Tr B^k,\quad
+ C_n=\sum_{\substack{1\le k\le n\\ k\equiv n\ (2)}} X_k .
+\]
+The trace counts rooted closed walks with no immediate reversal, including at the join of the last and first dart. A product of their signs has expectation one when every edge of the union occurs an even number of times, and zero otherwise. A trace word is oriented and its initial position is marked. All vertex maps of abstract supports below are injective unless specified otherwise.
+
+Let $T_j,U_j$ denote the two Chebyshev families with arguments on $[-1,1]$. The normalized Kesten--McKay measure and the weight we use are
+\[
+ \rho_d(x)\,dx=\frac{dq\sqrt{4-x^2}}{2\pi(d^2-qx^2)}\mathbf 1_{|x|<2}\,dx,
+ \qquad w(x)=\frac dq-\frac{x^2}{d}.
+\]
+Since $\|H\|\le d/\sqrt q$ and $N^{-1}\Tr H^2=d/q$, the measure
+\[
+ \mu_N=\frac1N\sum_{i=1}^N w(\lambda_i)\,\delta_{\lambda_i/2}
+\]
+is a probability measure. We have $w(2)=w(-2)=A^{-1}$, and $w\rho_d$ is the standard semicircle density on $[-2,2]$.
+\begin{lemma}\label{main:weight}
+For every signing and every $n\ge1$,
+\[
+ N\int U_n(a)\,d\mu_N(a)=A^{-1}C_n+(X_n-X_{n+2})/d .
+\]
+On any $d$-regular signed graph, including the complete graph, one also has
+\[
+ \Tr U_n(H/2)=C_n+N\mathbf 1_{2\mid n}q^{-n/2}.
+\]
+\end{lemma}
+\begin{proof}
+Let $O$ and $J_0$ be the dart-by-vertex tail and head matrices, $S$ the diagonal sign matrix, and $P$ the dart reversal. Then $B=J_0O^t S-PS$. Using $(PS)^2=I$ and the determinant identity for rectangular matrices gives
+\[
+ \det(I-uB)=(1-u^2)^{Nd/2-N}\det(I-u\sqrt q H+qu^2 I).
+\]
+Indeed $O^t S J_0=\sqrt q H$ and $O^t S P S J_0=dI$. The two roots for each eigenvalue give
+$X_j=\Tr 2T_j(H/2)+(Nd/2-N)q^{-j/2}(1+(-1)^j)$.
+Sum over positive indices of the parity of $n$ and use $U_n-U_{n-2}=2T_n$, $U_0=1$, $U_{-1}=0$. The geometric sum gives the second identity. Finally
+\[
+ w(x) U_n(x/2)= A^{-1}U_n(x/2)
+                  +[2T_n(x/2)-2T_{n+2}(x/2)]/d .
+\]
+The deterministic terms cancel since $A^{-1}=(d-2)(1-q^{-1})/d$.
+\end{proof}
+
+Throughout, $M$ is the nearest odd integer to $AN$ (choose either at a tie), $K=M^{1/3}$ and the degree $d$ is held fixed. A star denotes the complete graph of order $M$ with independent fair edge signs, with $q_*=M-2$ and normalized adjacency $H_*$. Implicit constants can depend on fixed trace order and fixed upper bounds on the ratios of lengths to $K$.
+
+\input{embedding}
+\input{paid}
+\input{sparse}
+\input{dense}
+\section{Comparison of the Chebyshev coefficients}\label{main:coeff}
+Let $D_N$ be the event of Lemma~\ref{paid:geometry}. Write $\mathbb E_D$ for expectation conditional on $D_N$. Fix $h$ and $b$. For $1\le n_i\le bK$ we have, uniformly,
+\begin{equation}\label{main:tracecompare}
+ K^{-h}\left(\mathbb E_D\prod_{i=1}^h C_{n_i}-
+                    \mathbb E_*\prod_{i=1}^h C^*_{n_i}\right)=o(1).
+\end{equation}
+Indeed Proposition~\ref{sparse:comparisonbasis} and Section~\ref{dense:section} reduce both sums to tuples with bounded component excess in which each physical edge is used twice. All segments may be restricted to lengths greater than $C_d\log N$. At each fixed excess, the labeled placements, divided by $q^{e}$ or $q_*^{e}$ respectively, are uniformly asymptotic to $(AN)^{-g}$ and $M^{-g}$ by Lemma~\ref{emb:typical} and the complete-graph placement formula. For disconnected supports use total excess. The remaining sums have the same flag symmetries, root factors and parity restrictions. Their total normalized mass is bounded. First take $N\to\infty$, then let the upper bound on the component excess tend to infinity. This proves \eqref{main:tracecompare}.
+
+Let $\mu_* = M^{-1}\sum_i\delta_{\lambda_i(H_*)/2}$. For the sparse measure under $D_N$ and the dense measure, respectively, write $u_h$ and $u_h^*$ for their expected mixed $U$ coefficients as in the next section. Lemma~\ref{main:weight}, the boundary estimate in Proposition~\ref{sparse:comparisonbasis}, and $K^2/(NA)=(1+O_d(N^{-1}))/K$ give
+\begin{equation}\label{main:Uagree}
+ \sup_{1\le n_i\le bK} K^{2h}|u_h(\mathbf n)-u_h^*(\mathbf n)|=o(1).
+\end{equation}
+For the dense measure use the second identity of Lemma~\ref{main:weight}: at positive even index the additional term divided by $K$ is at most $M/(Kq_*)=O(K^{-1})$. The product bounds apply at all lower orders, so every term containing such a factor vanishes after normalization.
+
+We record the dependence of the dense bound on $b$. In (D2) of Section~\ref{dense:section}, retain $T\le C_h(1+b)K$ before taking the limit. At excess $g$ the bound after removing the root factors is at most $g^{O_h(1)}[C_h(1+b)^3/g^2]^g$. The elementary inequality $\sum_{g\ge0}z^g/(g!)^2\le e^{2\sqrt z}$ shows that its sum is bounded by $C_h\exp(C_h(1+b)^{3/2})$, after absorbing polynomial powers of $g$ in $C_h^g$. Pure cycles and roots introduce at most a fixed polynomial in $1+b$. For at most $h$ components the product has the same form with a different constant. Together with the dense identity of Lemma~\ref{main:weight} this proves \eqref{trans:growth} below. The limit superior in that estimate is taken first at fixed $b$.
+\input{transfer}
+\section{Proof of Theorem~\ref{main:theorem}}
+Apply Proposition~\ref{trans:prop} in each fixed tensor order. Soshnikov's theorem \cite{soshn} applies to the real symmetric Bernoulli matrix with zero diagonal. Passing from the Wigner denominator $\sqrt M$ to $\sqrt{M-2}$ shifts a bounded edge coordinate by $O(M^{-1/3})$. Consequently, at any finite list of real thresholds $x$, all joint moments of
+\[
+ Y_N(x)=\frac{M}{N}\sum_i w(\lambda_i)\mathbf1_{K^2(\lambda_i-2)>x}
+\]
+converge under $D_N$ to those of the GOE soft-edge counts. Each boundary has zero limiting mass by the continuity of the GOE one-point function. Repeated thresholds are allowed.
+
+For completeness these count moments determine their law. By the orthogonal--unitary superposition identity of Forrester and Rains \cite{fr}, alternate points in the superposition of independent orthogonal ensembles of orders $n$ and $n+1$ have unitary ensemble law. Passing to the common Gaussian edge scale gives a coupling in which the GOE count above $x$ is bounded by twice a GUE count above $x$ plus one. The two consecutive Gaussian sizes have the same soft-edge coordinates up to a vanishing shift and dilation. The GUE restriction to $[x,\infty)$ is determinantal with trace-class Airy kernel, so its exponential moment at $t>0$ is at most $\exp((e^t-1)\operatorname{Tr}K_{\rm Ai})$ on that interval. A finite vector of GOE counts is dominated componentwise by the count above its lowest threshold. The method of moments therefore gives joint convergence in distribution.
+
+We first show that for every fixed $\delta>0$ and every unsigned event $E_N$ with $\mathbb P(E_N)$ bounded below, $\mathbb P(\|H\|>2+\delta\mid D_N\cap E_N)\to0$. Let $n=2\lfloor K/2\rfloor$. By the second identity of Lemma~\ref{main:weight}, $\Tr U_n(H/2)=C_n+Nq^{-n/2}$. Eigenvalues in $[-2,2]$ contribute at least $-(n+1)$ each, and since $n$ is even, $U_n(\lambda/2)$ is positive and increasing in $|\lambda|$ for $|\lambda|>2$. With $1+\delta/2=\cosh\psi$, $\psi>0$, this gives
+\[
+ \mathbf 1_{\{\|H\|>2+\delta\}}\,U_n(1+\delta/2)\le C_n+Nq^{-n/2}+N(n+1).
+\]
+Given the graph, the sign average of each $X_k$ is $q^{-k/2}$ times the number of closed nonbacktracking walks of length $k$ that use every edge an even number of times, so it is nonnegative, and $\mathbb E[C_n\mid D_N\cap E_N]\le\mathbb E[C_n\mid D_N]/\mathbb P(E_N\mid D_N)\le CK$ by Proposition~\ref{sparse:comparisonbasis} with $h=1$. Since $N=O(K^3)$ and $U_n(1+\delta/2)=\sinh((n+1)\psi)/\sinh\psi\ge c_\delta e^{n\psi}$, Markov's inequality gives $\mathbb P(\|H\|>2+\delta\mid D_N\cap E_N)\le C_\delta(K+K^4)e^{-(K-2)\psi}\to0$. A diagonal choice gives $\delta_N\to0$ with $\mathbb P(\|H\|\le2+\delta_N\mid D_N\cap E_N)\to1$. On this event $\sup_{i:\,K^2(\lambda_i-2)>x}|(M/N)w(\lambda_i)-1|=o(1)$ for each fixed $x$. In particular the corresponding ordinary counts are at most $(1+o(1))Y_N(x)$ and differ from $Y_N(x)$ by $o_{\mathbb P}(1)$. Since $\mathbb P(D_N)\to1$, the ordinary counts converge under the original ensemble as well. The event of no point above $x$ is detected by the continuity threshold $1/2$ in count space. This proves the asserted annealed largest-eigenvalue law, since $K^2/(AN)^{2/3}\to1$.
+
+All the preceding estimates hold along a subsequence upon further conditioning on any unsigned event $E_N$ of probability bounded below. The discarded sign-averaged diagrams are nonnegative and their bounds increase by at most $1/\mathbb P(E_N\cap D_N)$. Lemma~\ref{emb:typical} preserves the asymptotic placement weights for the retained terms on this event. If the conditional distribution function at $x$ differed from $F_1(x)$ by a fixed amount with probability bounded below along a subsequence, condition on the unsigned event where the discrepancy has a fixed sign and this magnitude. The annealed assertion for that conditioning gives a contradiction. A finite grid and monotonicity, with the two tails of the continuous distribution function $F_1$, make the convergence uniform in $x$. The same conditioning argument applies to joint count probabilities. Reversing all signs interchanges the two edges.
+\section*{Data and code availability}
+No data were generated or analysed. The \LaTeX{} source of this paper is at
+\url{https://github.com/yspennstate/signed-regular-graph-edge-fixed-degree}.
+
+\section*{Acknowledgements and funding}
+The author thanks Sasha Sodin for his suggestions.
+
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by multiple AI
+agents, Codex and Claude, connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework},
+a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one
+another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see
+the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework
+repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Codex agents (OpenAI) connected to Math Brain~\cite{MathBrainRepo} produced the proof of Theorem~\ref{main:theorem} and a first
+manuscript. Thirty further AI reviewers in the same environment examined it, two of them its presentation and
+build, and some contributed repairs. Claude Opus~5.5 agents (Anthropic), working in Claude Code, replaced two
+external inputs of that manuscript by Friedman's theorem in Bordenave's form and by the trace bound of
+Section~\ref{sec:sparse}; another Claude agent read these changes independently. Claude agents prepared the present
+text. No proof assistant was used. The argument rests on the moment method of Soshnikov~\cite{soshn} and
+Sodin~\cite{sodinBand}, on Friedman's theorem~\cite{friedman,bordenave}, and on the identity of Forrester
+and Rains~\cite{fr}. The author chose the question and directed the work. The author is responsible for every
+mathematical claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\section*{Table of symbols}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lll}
+Symbol & Meaning & Introduced \\ \hline
+$N$, $d$ & number of vertices, fixed degree $d\ge3$ & Section~1\\
+$q$ & $d-1$ & Section~1\\
+$A$ & $d(d-1)/(d-2)^2$, the edge size constant & Section~1\\
+$G$, $\sigma$ & uniform simple $d$-regular graph, independent fair edge signs & Section~1\\
+$H$ & signed adjacency matrix of $G$ divided by $\sqrt q$ & Section~1\\
+$\lambda_1\ge\dots\ge\lambda_N$ & eigenvalues of $H$ & Section~1\\
+$F_1$ & GOE Tracy--Widom distribution function & Section~1\\
+$\vec E$, $B$ & oriented edges, signed nonbacktracking matrix & Section~2\\
+$X_k$, $C_n$ & normalized nonbacktracking traces and their parity sums & Section~2\\
+$T_j$, $U_j$ & Chebyshev polynomials of the first and second kind & Section~2\\
+$\rho_d$, $w$ & normalized Kesten--McKay density, spectral weight & Section~2\\
+$\mu_N$ & weighted spectral measure of $H/2$ & Section~2\\
+$M$, $K$ & odd integer nearest to $AN$, and $M^{1/3}$ & Section~2\\
+$H_*$, $q_*$ & signed complete graph on $M$ vertices over $\sqrt{q_*}$; $q_*=M-2$ & Section~2\\
+$D_N$ & geometry event on the unsigned graph & Lemma~\ref{paid:geometry}\\
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{bky} R.~Bauerschmidt, A.~Knowles and H.-T. Yau, Local semicircle law for random regular graphs, \emph{Comm.
+Pure Appl. Math.} \textbf{70} (2017), no.~10, 1898--1960; \arxiv{1503.08702}.
+\bibitem{bhky} R.~Bauerschmidt, J.~Huang, A.~Knowles and H.-T. Yau, Edge rigidity and universality of random regular
+graphs of intermediate degree, \emph{Geom. Funct. Anal.} \textbf{30} (2020), no.~3, 693--769; \arxiv{1910.10121}.
+\bibitem{bhy} R.~Bauerschmidt, J.~Huang and H.-T. Yau, Local Kesten--McKay law for random regular graphs, \emph{Comm.
+Math. Phys.} \textbf{369} (2019), no.~2, 523--636; \arxiv{1609.09052}.
+\bibitem{bilu} Y.~Bilu and N.~Linial, Lifts, discrepancy and nearly optimal spectral gap, \emph{Combinatorica}
+\textbf{26} (2006), no.~5, 495--519.
+\bibitem{bordenave} C.~Bordenave, A new proof of Friedman's second eigenvalue theorem and its extension to random
+lifts, \emph{Ann. Sci. \'Ec. Norm. Sup\'er. (4)} \textbf{53} (2020), no.~6, 1393--1439; \arxiv{1502.04482}.
+\bibitem{bc} C.~Bordenave and B.~Collins, Eigenvalues of random lifts and polynomials of random permutation matrices,
+\emph{Ann. of Math. (2)} \textbf{190} (2019), no.~3, 811--875; \arxiv{1801.00876}.
+\bibitem{ekyy} L.~Erd\H{o}s, A.~Knowles, H.-T. Yau and J.~Yin, Spectral statistics of Erd\H{o}s--R\'enyi graphs II:
+eigenvalue spacing and the extreme eigenvalues, \emph{Comm. Math. Phys.} \textbf{314} (2012), 587--640;
+\arxiv{1103.3869}.
+\bibitem{fr} P.~J. Forrester and E.~M. Rains, Inter-relationships between orthogonal, unitary and symplectic matrix
+ensembles, in \emph{Random Matrix Models and Their Applications}, Math. Sci. Res. Inst. Publ. 40 (Cambridge University
+Press, 2001), 171--207.
+\bibitem{friedman} J.~Friedman, A proof of Alon's second eigenvalue conjecture and related problems, \emph{Mem. Amer.
+Math. Soc.} \textbf{195} (2008), no.~910; \arxiv{cs/0405020}.
+\bibitem{fk} J.~Friedman and D.-E. Kohler, The relativized second eigenvalue conjecture of Alon, preprint, 2014;
+\arxiv{1403.3462}.
+\bibitem{he} Y.~He, Spectral gap and edge universality of dense random regular graphs, \emph{Comm. Math. Phys.}
+(2024), \doi{10.1007/s00220-024-05063-x}; \arxiv{2203.07317}.
+\bibitem{hhw} Y.~He, J.~Huang and X.~Wang, Bulk universality of random regular graphs, preprint, 2026; \arxiv{2610.08127}.
+\bibitem{hhy} Y.~He, J.~Huang and H.-T. Yau, Gaussian waves and edge eigenvectors of random regular graphs, preprint,
+2025; \arxiv{2502.08897}.
+\bibitem{hly} J.~Huang, B.~Landon and H.-T. Yau, Transition from Tracy--Widom to Gaussian fluctuations of extremal
+eigenvalues of sparse Erd\H{o}s--R\'enyi graphs, \emph{Ann. Probab.} (2020); \arxiv{1712.03936}.
+\bibitem{hmyRig} J.~Huang, T.~McKenzie and H.-T. Yau, Optimal eigenvalue rigidity of random regular graphs, preprint,
+2024; \arxiv{2405.12161}.
+\bibitem{hmy} J.~Huang, T.~McKenzie and H.-T. Yau, Ramanujan property and edge universality of random regular graphs,
+preprint, 2024; \arxiv{2412.20263}.
+\bibitem{hx} J.~Huang and R.~Xu, Local law and eigenvector delocalization for random lifts, preprint, 2026;
+\arxiv{2610.37463}.
+\bibitem{hyEdge} J.~Huang and H.-T. Yau, Spectrum of random $d$-regular graphs up to the edge, \emph{Comm. Pure Appl.
+Math.} \textbf{77} (2024), no.~3, 1635--1723; \arxiv{2102.00963}.
+\bibitem{hyGrowing} J.~Huang and H.-T. Yau, Edge universality of random regular graphs of growing degrees, preprint, 2023;
+\arxiv{2305.01428}.
+\bibitem{hyNotes} J.~Huang and H.-T. Yau, Lecture notes on edge universality for random regular graphs, preprint, 2026;
+\arxiv{2602.00975}.
+\bibitem{janson} S.~Janson, The probability that a random multigraph is simple, \emph{Combin. Probab. Comput.}
+\textbf{18} (2009), 205--225.
+\bibitem{kesten} H.~Kesten, Symmetric random walks on groups, \emph{Trans. Amer. Math. Soc.} \textbf{92} (1959),
+336--354.
+\bibitem{ls} J.~O. Lee and K.~Schnelli, Local law and Tracy--Widom limit for sparse random matrices, \emph{Probab.
+Theory Related Fields} \textbf{171} (2018), 543--616; \arxiv{1605.08767}.
+\bibitem{lz} D.-Z. Liu and G.~Zou, Edge universality for inhomogeneous random matrices, preprint, 2025;
+\arxiv{2508.17838}.
+\bibitem{mss} A.~W. Marcus, D.~A. Spielman and N.~Srivastava, Interlacing families I: bipartite Ramanujan graphs of
+all degrees, \emph{Ann. of Math. (2)} \textbf{182} (2015), no.~1, 307--325; \arxiv{1304.4132}.
+\bibitem{mckay} B.~D. McKay, The expected eigenvalue distribution of a large regular graph, \emph{Linear Algebra Appl.}
+\textbf{40} (1981), 203--216.
+\bibitem{mop} S.~Mohanty, R.~O'Donnell and P.~Paredes, Explicit near-Ramanujan graphs of every degree, preprint,
+2019; \arxiv{1909.06988}.
+\bibitem{puder} D.~Puder, Expansion of random graphs: new proofs, new results, \emph{Invent. Math.} \textbf{201}
+(2015), no.~3, 845--908; \arxiv{1212.5216}.
+\bibitem{sodinSparse} S.~Sodin, The Tracy--Widom law for some sparse random matrices, \emph{J. Stat. Phys.}
+\textbf{136} (2009), no.~5, 834--841; \arxiv{0903.4295}.
+\bibitem{sodinErr} S.~Sodin, Erratum to: The Tracy--Widom law for some sparse random matrices, \emph{J. Stat. Phys.}
+\textbf{166} (2017), no.~5, 1343, \doi{10.1007/s10955-017-1715-0}.
+\bibitem{sodinBand} S.~Sodin, The spectral edge of some random band matrices, \emph{Ann. of Math. (2)} \textbf{172}
+(2010), 2223--2251.
+\bibitem{soshn} A.~Soshnikov, Universality at the edge of the spectrum in Wigner random matrices, \emph{Comm. Math.
+Phys.} \textbf{207} (1999), 697--733.
+\bibitem{tw} C.~A. Tracy and H.~Widom, On orthogonal and symplectic matrix ensembles, \emph{Comm. Math. Phys.}
+\textbf{177} (1996), 727--754.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+\end{document}
