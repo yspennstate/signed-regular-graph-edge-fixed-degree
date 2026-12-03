@@ -119,8 +119,8 @@ weighted path sum from one specified vertex is at most $C_d(p+1)$.
 At a free step there are at most $d$ choices. Each paid step takes
 weight $q^{-1/4}$, leaving $q^{-X/2}$ for the length sum. For large
 $p$ its paid-path matrix between the endpoints of $P$ has norm at most
-$C_{d,\varepsilon}(p+1)^{3\varepsilon}$ with step weight
-$q^{-1/2+\varepsilon}$, leaving $q^{-2\varepsilon X}$.
+$C_{d,\epsilon}(p+1)^{3\epsilon}$ with step weight
+$q^{-1/2+\epsilon}$, leaving $q^{-2\epsilon X}$.
 For each trace with a fixed mask, multiply the free-step kernel adjacency
 matrix, with loops counted twice, and the paid-path matrices in order.
 The trace of their product bounds the weighted word sum after dropping
@@ -144,10 +144,10 @@ at $g,p$, after taking out the root factors, is at most
  C_{h,B,d}^{g}g^{-2g}(g/T)^p
  \begin{cases}
  (p+1)^{4dp+j},&p\le N^{\theta},\\
- (p+1)^{3\varepsilon(4dp+j)},&p>N^{\theta}.
+ (p+1)^{3\epsilon(4dp+j)},&p>N^{\theta}.
  \end{cases}
 \end{equation}
-The constants may depend on the fixed $\varepsilon$. For the factorial in
+The constants may depend on the fixed $\epsilon$. For the factorial in
 this estimate use
 \[
  \frac{T^{m-p}}{(m-p)!}
@@ -157,15 +157,16 @@ Each missing factor in extending $m-p$ to $3g-p$ is at most $3g\le3T$.
 Now $T^3/N$ is bounded and $g^g/(3g)!\le C^g g^{-2g}$.
 The estimate includes $p=m$, with $0!=1$.
 
-Take $\theta>0$ sufficiently small that $(4d+2)\theta<1/4$ and
+Here $\theta$ and $\epsilon$ are the values fixed in
+Section~\ref{sec:paid}, so $(4d+2)\theta=1/100<1/4$ and
 Lemma~\ref{paid:bound} applies. In the range $1\le p\le N^\theta$,
 $g\le N^{2\theta}$, the factor following $g^{-2g}$, apart from an
 exponential constant in $g$, is at most $N^{-p/12}$; the factor $(p+1)^j$
 is absorbed since $p\le3g$. For $g>N^{2\theta}$ and $p\le N^\theta$
 the possible loss is $\exp(O_{h,d}(N^\theta\log N))$, absorbed by
-$g^{-2g}$. For $p>N^\theta$ take $\varepsilon$ sufficiently small in
-terms of $d$. Then
-$(p+1)^{3\varepsilon(4dp+j)}\le C_{h,d}^g g^{g/2}$, since $p\le3g$.
+$g^{-2g}$. For $p>N^\theta$ the value $\epsilon=1/(200d)$ gives
+$36\epsilon d<1/2$, and hence
+$(p+1)^{3\epsilon(4dp+j)}\le C_{h,d}^g g^{g/2}$, since $p\le3g$.
 Only $g>N^\theta/3$ occur in this last range. Summation of
 \eqref{sparse:genusbound} over $g$ and $p\le3g$ now gives $o(1)$
 from $p\ge1$, and a summable excess bound when $p=0$.
