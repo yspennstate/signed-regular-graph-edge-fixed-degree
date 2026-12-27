@@ -1,5 +1,7 @@
 # The spectral edge of signed random regular graphs of fixed degree
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.24782992](https://doi.org/10.5281/zenodo.24782992) (all versions).
 
 Yitzchak Shmalo
